@@ -61,10 +61,13 @@ notifications for failed workflow runs to receive email alerts. Update the
 variable if the instance is replaced and its public IP changes.
 
 ## CI/CD
-GitHub Actions, automated tests and versioned deployments.
+GitHub Actions tests the app and builds a versioned Docker image on pushes and
+pull requests. Ansible performs the AWS deployment; CI does not deploy it.
 
 ## Observability
-Prometheus, Grafana, application logs and alerting.
+GitHub Actions checks public health every five minutes. Flask request/error
+logs include request IDs. Prometheus/Grafana dashboards and external alert
+notifications are not configured yet.
 
 See [the FinOps analysis](documentation/finops-analysis.md) for the deployed
 resource inventory, cost model, optimization recommendations, and approved
@@ -80,3 +83,6 @@ deployment, triage, recovery, SLI/SLO, and rollback procedures.
 
 ## Environment
 Development – Individual project.
+
+See [the project status report](documentation/project-status-report.md) for
+verified results, evidence, and remaining capstone requirements.
