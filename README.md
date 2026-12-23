@@ -66,6 +66,10 @@ GitHub Actions, automated tests and versioned deployments.
 ## Observability
 Prometheus, Grafana, application logs and alerting.
 
+See [the FinOps analysis](documentation/finops-analysis.md) for the deployed
+resource inventory, cost model, optimization recommendations, and approved
+cleanup procedure.
+
 ## Incident Management
 Controlled failure, monitoring, RCA, recovery and validation.
 See [the operational runbook](documentation/operational-runbook.md) for
