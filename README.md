@@ -68,6 +68,8 @@ Prometheus, Grafana, application logs and alerting.
 
 ## Incident Management
 Controlled failure, monitoring, RCA, recovery and validation.
+See [the operational runbook](documentation/operational-runbook.md) for
+deployment, triage, recovery, SLI/SLO, and rollback procedures.
 
 ## Environment
 Development – Individual project.
