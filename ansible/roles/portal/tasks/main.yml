@@ -24,7 +24,7 @@
 
 - name: Copy portal source to the instance
   ansible.builtin.copy:
-    src: "{{ playbook_dir }}/../app/"
+    src: "{{ portal_source_dir }}/app/"
     dest: "{{ portal_app_dir }}/app/"
     owner: root
     group: root
@@ -33,7 +33,7 @@
 
 - name: Copy container build files to the instance
   ansible.builtin.copy:
-    src: "{{ playbook_dir }}/../{{ item }}"
+    src: "{{ portal_source_dir }}/{{ item }}"
     dest: "{{ portal_app_dir }}/{{ item }}"
     owner: root
     group: root

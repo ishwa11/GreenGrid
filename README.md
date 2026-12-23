@@ -70,6 +70,9 @@ See [the FinOps analysis](documentation/finops-analysis.md) for the deployed
 resource inventory, cost model, optimization recommendations, and approved
 cleanup procedure.
 
+See [the backup and recovery procedure](documentation/backup-recovery.md) for
+the versioned S3 source backup and restore drill.
+
 ## Incident Management
 Controlled failure, monitoring, RCA, recovery and validation.
 See [the operational runbook](documentation/operational-runbook.md) for
