@@ -1,0 +1,93 @@
+---
+- name: Install Docker and its Python SDK
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - python3-docker
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Enable and start Docker
+  ansible.builtin.systemd:
+    name: docker
+    enabled: true
+    state: started
+
+- name: Create application directory
+  ansible.builtin.file:
+    path: "{{ portal_app_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Copy portal source to the instance
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../app/"
+    dest: "{{ portal_app_dir }}/app/"
+    owner: root
+    group: root
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Copy container build files to the instance
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../{{ item }}"
+    dest: "{{ portal_app_dir }}/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - Dockerfile
+    - requirements.txt
+
+- name: Build versioned portal image
+  community.docker.docker_image:
+    name: greengrid-portal
+    tag: "{{ portal_version }}"
+    source: build
+    build:
+      path: "{{ portal_app_dir }}"
+      pull: true
+
+- name: Run the portal on HTTP port 80
+  community.docker.docker_container:
+    name: greengrid-portal
+    image: "greengrid-portal:{{ portal_version }}"
+    state: started
+    restart_policy: unless-stopped
+    published_ports:
+      - "80:8000"
+    env:
+      APP_VERSION: "{{ portal_version }}"
+      SIMULATE_FAILURE: "{{ portal_simulate_failure | bool | ternary('true', 'false') }}"
+
+- name: Verify portal health after deployment
+  ansible.builtin.uri:
+    url: http://127.0.0.1/health
+    method: GET
+    status_code: 200
+    return_content: true
+  register: portal_health
+  retries: 12
+  delay: 5
+  until: portal_health.status == 200
+  when: not (portal_simulate_failure | bool)
+
+- name: Verify controlled portal outage
+  ansible.builtin.uri:
+    url: http://127.0.0.1/health
+    method: GET
+    status_code: 503
+    return_content: true
+  register: portal_failure
+  retries: 12
+  delay: 5
+  until: portal_failure.status == 503
+  when: portal_simulate_failure | bool
+
+- name: Display controlled outage response
+  ansible.builtin.debug:
+    msg: "Portal returned HTTP {{ portal_failure.status }}: {{ portal_failure.content }}"
+  when: portal_simulate_failure | bool

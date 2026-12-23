@@ -1,0 +1,15 @@
+.env
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.backup
+.terraform/
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+*.log
+terraform/terraform.tfvars
+terraform/*.tfstate*
+terraform/.terraform/

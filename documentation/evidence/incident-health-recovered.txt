@@ -1,0 +1,12 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    39  100    39    0     0    752      0 --:--:-- --:--:-- --:--:--   764
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Wed, 23 Dec 2026 19:47:56 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 39
+X-Request-ID: 52e983ebeb154d05b494063435295392
+
+{"status":"healthy","version":"1.0.0"}

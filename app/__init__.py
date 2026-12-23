@@ -1,0 +1,1 @@
+"""GreenGrid solar operations portal."""

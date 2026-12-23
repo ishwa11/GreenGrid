@@ -1,0 +1,45 @@
+
+PLAY [Configure and deploy the GreenGrid portal] *******************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Platform linux on host greengrid-app is using the discovered Python
+interpreter at /usr/bin/python3.10, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+ok: [greengrid-app]
+
+TASK [portal : Install Docker and its Python SDK] ******************************
+ok: [greengrid-app]
+
+TASK [portal : Enable and start Docker] ****************************************
+ok: [greengrid-app]
+
+TASK [portal : Create application directory] ***********************************
+ok: [greengrid-app]
+
+TASK [portal : Copy portal source to the instance] *****************************
+ok: [greengrid-app]
+
+TASK [portal : Copy container build files to the instance] *********************
+ok: [greengrid-app] => (item=Dockerfile)
+ok: [greengrid-app] => (item=requirements.txt)
+
+TASK [portal : Build versioned portal image] ***********************************
+ok: [greengrid-app]
+
+TASK [portal : Run the portal on HTTP port 80] *********************************
+changed: [greengrid-app]
+
+TASK [portal : Verify portal health after deployment] **************************
+ok: [greengrid-app]
+
+TASK [portal : Verify controlled portal outage] ********************************
+skipping: [greengrid-app]
+
+TASK [portal : Display controlled outage response] *****************************
+skipping: [greengrid-app]
+
+PLAY RECAP *********************************************************************
+greengrid-app              : ok=9    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

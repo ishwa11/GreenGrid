@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GreenGrid | Solar Operations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="GreenGrid Solar Operations home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GreenGrid <small>ENERGY OPERATIONS</small></span>
+      </a>
+      <div class="app-meta">
+        <span class="health-indicator"><span></span> Application healthy</span>
+        <span class="version">v{{ app_version }}</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">OPERATIONS / INDIA</p>
+          <h1>Solar fleet status</h1>
+        </div>
+        <p class="updated">Synthetic operating data</p>
+      </section>
+
+      <section class="summary" aria-label="Fleet summary">
+        <article class="metric">
+          <span class="metric-label">Facilities</span>
+          <strong>{{ summary.total_facilities }}</strong>
+          <span class="metric-detail">Across the fleet</span>
+        </article>
+        <article class="metric metric-generation">
+          <span class="metric-label">Total generation</span>
+          <strong>{{ summary.total_generation_kw }} <small>kW</small></strong>
+          <span class="metric-detail">Current output</span>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Facilities offline</span>
+          <strong>{{ summary.facilities_offline }}</strong>
+          <span class="metric-detail">Requiring attention</span>
+        </article>
+      </section>
+
+      <section class="facility-section" aria-labelledby="facility-heading">
+        <div class="section-heading">
+          <h2 id="facility-heading">Facility overview</h2>
+          <span>{{ summary.total_facilities }} sites</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Solar facility</th>
+                <th scope="col">Generation</th>
+                <th scope="col">Target</th>
+                <th scope="col">Facility status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for facility in facilities %}
+              <tr>
+                <th scope="row">{{ facility.name }}</th>
+                <td>{{ facility.generation_kw }} <span>kW</span></td>
+                <td>{{ facility.target_kw }} <span>kW</span></td>
+                <td><span class="status status-{{ facility.status | lower }}">{{ facility.status }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>GreenGrid Energy <span>Solar farm operations portal</span></footer>
+  </body>
+</html>

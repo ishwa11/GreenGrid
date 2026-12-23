@@ -1,0 +1,28 @@
+{
+    "facilities": [
+        {
+            "generation_kw": 480,
+            "name": "Coimbatore Solar Park",
+            "status": "Operational",
+            "target_kw": 500
+        },
+        {
+            "generation_kw": 210,
+            "name": "Madurai Solar Park",
+            "status": "Warning",
+            "target_kw": 350
+        },
+        {
+            "generation_kw": 0,
+            "name": "Tirunelveli Solar Park",
+            "status": "Offline",
+            "target_kw": 400
+        }
+    ],
+    "summary": {
+        "facilities_offline": 1,
+        "total_facilities": 3,
+        "total_generation_kw": 690
+    },
+    "version": "1.0.0"
+}

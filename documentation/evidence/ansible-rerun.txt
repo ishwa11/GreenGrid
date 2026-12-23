@@ -1,0 +1,34 @@
+
+PLAY [Configure and deploy the GreenGrid portal] *******************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [greengrid-app]
+
+TASK [portal : Install Docker and its Python SDK] ******************************
+ok: [greengrid-app]
+
+TASK [portal : Enable and start Docker] ****************************************
+ok: [greengrid-app]
+
+TASK [portal : Create application directory] ***********************************
+ok: [greengrid-app]
+
+TASK [portal : Copy portal source to the instance] *****************************
+ok: [greengrid-app]
+
+TASK [portal : Copy container build files to the instance] *********************
+ok: [greengrid-app] => (item=Dockerfile)
+ok: [greengrid-app] => (item=requirements.txt)
+
+TASK [portal : Build versioned portal image] ***********************************
+ok: [greengrid-app]
+
+TASK [portal : Run the portal on HTTP port 80] *********************************
+ok: [greengrid-app]
+
+TASK [portal : Verify portal health after deployment] **************************
+ok: [greengrid-app]
+
+PLAY RECAP *********************************************************************
+greengrid-app              : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

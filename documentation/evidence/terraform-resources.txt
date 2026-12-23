@@ -1,0 +1,15 @@
+data.aws_ami.ubuntu
+data.aws_availability_zones.available
+aws_instance.main
+aws_internet_gateway.main
+aws_key_pair.main
+aws_route_table.public
+aws_route_table_association.workload
+aws_s3_bucket.artifacts
+aws_s3_bucket_public_access_block.artifacts
+aws_s3_bucket_server_side_encryption_configuration.artifacts
+aws_s3_bucket_versioning.artifacts
+aws_security_group.main
+aws_subnet.workload
+aws_vpc.main
+random_string.storage_suffix

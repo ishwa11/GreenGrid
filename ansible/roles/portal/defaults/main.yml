@@ -1,0 +1,4 @@
+---
+portal_app_dir: /opt/greengrid
+portal_version: "1.0.0"
+portal_simulate_failure: false

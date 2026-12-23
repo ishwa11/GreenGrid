@@ -1,0 +1,8 @@
+---
+- name: Simulate a controlled GreenGrid portal outage
+  hosts: greengrid
+  become: true
+  vars:
+    portal_simulate_failure: true
+  roles:
+    - portal

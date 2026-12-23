@@ -1,0 +1,6 @@
+---
+- name: Configure and deploy the GreenGrid portal
+  hosts: greengrid
+  become: true
+  roles:
+    - portal

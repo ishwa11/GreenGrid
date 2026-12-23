@@ -1,0 +1,5 @@
+artifact_bucket = "greengrid-dev-artifacts-r83ay4j2"
+aws_region = "ap-south-1"
+ssh_command = "ssh -i <private-key-path> ubuntu@65.2.39.249"
+vm_name = "greengrid-dev-app"
+vm_public_ip = "65.2.39.249"

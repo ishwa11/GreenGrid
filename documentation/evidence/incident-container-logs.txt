@@ -1,0 +1,10 @@
+[2026-12-23 19:47:33 +0000] [1] [INFO] Starting gunicorn 23.0.0
+[2026-12-23 19:47:33 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-23 19:47:33 +0000] [1] [INFO] Using worker: sync
+[2026-12-23 19:47:33 +0000] [7] [INFO] Booting worker with pid: 7
+ERROR:app.main:simulated_failure request_id=5347fdf614024a519ef217f26b238024 method=GET path=/health
+INFO:app.main:request_id=5347fdf614024a519ef217f26b238024 method=GET path=/health status=503
+172.17.0.1 - - [23/Dec/2026:19:47:34 +0000] "GET /health HTTP/1.1" 503 71 "-" "ansible-httpget"
+ERROR:app.main:simulated_failure request_id=dfcee49ced384e3d9725be196eaa5b5b method=GET path=/health
+INFO:app.main:request_id=dfcee49ced384e3d9725be196eaa5b5b method=GET path=/health status=503
+103.178.166.129 - - [23/Dec/2026:19:47:34 +0000] "GET /health HTTP/1.1" 503 71 "-" "curl/7.81.0"

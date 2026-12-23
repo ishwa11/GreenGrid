@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Wed, 23 Dec 2026 19:31:53 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 39
+X-Request-ID: 51224f28f0cd4387aed345f375680d9a
+
+{"status":"healthy","version":"1.0.0"}
