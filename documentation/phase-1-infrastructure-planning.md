@@ -16,11 +16,22 @@ Amazon Web Services (AWS) – Asia Pacific (Mumbai), `ap-south-1`.
 - Terraform-managed infrastructure
 
 ## Application and operations
-The VM will host the Dockerized Flask portal and monitoring components.
-Ansible will configure the operating system and application runtime.
-GitHub Actions will test and deploy versioned application releases.
-Prometheus and Grafana will provide metrics, dashboards and alerting.
 
+The Ubuntu 22.04 EC2 instance hosts the Dockerized Flask
+Solar Farm Operations Portal.
+
+Ansible installs Docker, builds the application image,
+deploys the container and verifies application health.
+
+GitHub Actions runs automated application tests and builds
+a Docker image.
+
+A separate GitHub Actions workflow monitors the public
+/health endpoint every five minutes.
+
+Application deployment is performed using Ansible over SSH.
+
+Prometheus and Grafana are not currently deployed.
 ## Security
 SSH key authentication is used; the matching private key stays with the administrator.
 The security group restricts SSH to the administrator's public IPv4 CIDR.
