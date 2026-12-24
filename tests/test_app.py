@@ -49,3 +49,12 @@ def test_controlled_failure_returns_503_and_request_id():
     assert response.status_code == 503
     assert response.json["status"] == "unhealthy"
     assert response.headers["X-Request-ID"] == "incident-test"
+
+def test_metrics_endpoint_exposes_prometheus_metrics(client):
+    client.get("/health")
+    response = client.get("/metrics")
+
+    assert response.status_code == 200
+    assert b"greengrid_http_requests_total" in response.data
+    assert b"greengrid_http_request_duration_seconds" in response.data
+    assert b"greengrid_application_up" in response.data
