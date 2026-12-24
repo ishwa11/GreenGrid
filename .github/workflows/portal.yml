@@ -49,9 +49,14 @@ jobs:
           fi
 
           response=$(curl --silent --show-error --max-time 15 \
-            --write-out $'\n%{http_code}' "$PORTAL_HEALTH_URL")
+            --write-out $'\n%{http_code}\n%{time_total}' "$PORTAL_HEALTH_URL")
+          response_time="${response##*$'\n'}"
+          response="${response%$'\n'*}"
           status_code="${response##*$'\n'}"
           body="${response%$'\n'*}"
+
+          echo "HTTP status: $status_code"
+          echo "Response time: ${response_time}s"
 
           if [[ "$status_code" != "200" ]]; then
             echo "::error::Portal health check returned HTTP $status_code: $body"
