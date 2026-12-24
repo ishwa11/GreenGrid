@@ -32,6 +32,42 @@ jobs:
       - name: Build Docker image
         run: docker build -t greengrid-portal:${{ github.sha }} .
 
+  deploy:
+    needs: test-and-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible
+        run: |
+          python -m pip install ansible
+          ansible-galaxy collection install community.docker
+
+      - name: Configure SSH
+        env:
+          EC2_SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_PRIVATE_KEY" > ~/.ssh/greengrid_aws
+          chmod 600 ~/.ssh/greengrid_aws
+          ssh-keyscan -H 13.206.119.162 >> ~/.ssh/known_hosts
+
+      - name: Deploy GreenGrid with Ansible
+        run: |
+          ansible-playbook \
+            -i ansible/inventory.ini \
+            ansible/site.yml \
+            --private-key ~/.ssh/greengrid_aws \
+            -e "portal_version=${GITHUB_SHA::7}" \
+            -e "portal_simulate_failure=false"
+
   availability:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -44,7 +80,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$PORTAL_HEALTH_URL" ]]; then
-            echo "::error::Set the PORTAL_HEALTH_URL repository variable to the public /health URL."
+            echo "::error::Set the PORTAL_HEALTH_URL repository variable."
             exit 1
           fi
 
