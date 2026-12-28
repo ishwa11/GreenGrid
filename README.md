@@ -86,3 +86,4 @@ Development – Individual project.
 
 See [the project status report](documentation/project-status-report.md) for
 verified results, evidence, and remaining capstone requirements.
+
