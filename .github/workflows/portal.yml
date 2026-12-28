@@ -30,3 +30,14 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t greengrid-portal:${{ github.sha }} .
+
+      - name: Display live application URL
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          echo "## GreenGrid Live Production Application" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Application:** [Open GreenGrid](http://13.232.220.3)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Health:** [Check application health](http://13.232.220.3/health)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Version:** [View application version](http://13.232.220.3/version)" >> "$GITHUB_STEP_SUMMARY"
