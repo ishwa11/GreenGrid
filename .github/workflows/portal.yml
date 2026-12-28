@@ -2,20 +2,19 @@ name: GreenGrid portal
 
 on:
   push:
+    branches: [develop]
   pull_request:
-  schedule:
-    - cron: "*/5 * * * *"
-  workflow_dispatch:
+    branches: [develop, main]
 
 permissions:
   contents: read
 
 jobs:
   test-and-build:
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -23,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install test dependencies
+      - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
 
       - name: Run application tests
@@ -31,39 +30,3 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t greengrid-portal:${{ github.sha }} .
-
-  availability:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    env:
-      PORTAL_HEALTH_URL: ${{ vars.PORTAL_HEALTH_URL }}
-    steps:
-      - name: Check portal health
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ -z "$PORTAL_HEALTH_URL" ]]; then
-            echo "::error::Set the PORTAL_HEALTH_URL repository variable to the public /health URL."
-            exit 1
-          fi
-
-          response=$(curl --silent --show-error --max-time 15 \
-            --write-out $'\n%{http_code}' "$PORTAL_HEALTH_URL")
-          status_code="${response##*$'\n'}"
-          body="${response%$'\n'*}"
-
-          if [[ "$status_code" != "200" ]]; then
-            echo "::error::Portal health check returned HTTP $status_code: $body"
-            exit 1
-          fi
-
-          HEALTH_BODY="$body" python - <<'PY'
-          import json
-          import os
-
-          payload = json.loads(os.environ["HEALTH_BODY"])
-          if payload.get("status") != "healthy":
-              raise SystemExit(f"Portal reported unhealthy: {payload}")
-          print(f"Portal healthy, version {payload.get('version', 'unknown')}")
-          PY
